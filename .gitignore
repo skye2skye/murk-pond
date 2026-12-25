@@ -1,0 +1,8 @@
+*.exe
+*.dll
+*.zip
+*.pdb
+source/status.txt
+*.WebView2/
+.DS_Store
+Thumbs.db

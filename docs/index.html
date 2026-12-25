@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Murk · 一方小池塘</title>
+<meta name="theme-color" content="#204638">
+<meta name="description" content="点点水面，喂一群锦鲤。拨水、看花开，等小龟爬上荷叶。还可以把鱼池带到 Windows 桌面。">
+<meta property="og:title" content="Murk · 一方小池塘">
+<meta property="og:description" content="点水喂鱼，双击看锦鲤跃起。A little interactive koi pond.">
+<meta property="og:image" content="https://luyining0311.github.io/murk-pond/preview.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1f4033 url(preview.jpg) center/cover;color:#fffbea;font:14px system-ui,"Microsoft YaHei",sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:none}
+header,footer{position:fixed;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;pointer-events:none;transition:opacity .4s;text-shadow:0 1px 6px #103e36}
+header{top:max(4%,env(safe-area-inset-top))}footer{bottom:max(4%,env(safe-area-inset-bottom))}
+a,button{color:inherit;font:inherit;pointer-events:auto;text-decoration:none;cursor:pointer;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 15px}
+button:focus-visible,a:focus-visible{outline:2px solid #fffad5}
+.logo{font:italic bold 31px Georgia,serif;letter-spacing:-1.6px;padding:0}
+svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.logo svg{width:36px;height:36px;stroke-width:1}
+.glass{background:#14382d83;border:1px solid #fffde54a;border-radius:28px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:0 4px 25px #0023181c}
+nav{display:flex;align-items:center;padding:3px;pointer-events:auto}
+button{border-radius:23px;transition:background .2s,color .2s}
+button[aria-pressed=true]{background:#fff9de;color:#274431}
+button:hover,a:hover{color:#ffd696}
+.hint{font-size:13px;letter-spacing:.05em;line-height:1.8}
+#restore{opacity:0;pointer-events:none;position:fixed;right:4%;top:4%;padding:12px}
+body.quiet header,body.quiet footer{opacity:0}
+body.quiet #restore{opacity:.6;pointer-events:auto}
+body.quiet :is(nav,a,header button,footer button){pointer-events:none}
+#quiet{padding:0 13px}
+@media(max-width:760px){.label{display:none}button{padding:0 12px}footer{flex-direction:column-reverse;gap:10px;bottom:max(20px,env(safe-area-inset-bottom))}.hint{font-size:12px}.logo{font-size:26px}.download{font-size:12px;padding:0 13px}header{top:max(18px,env(safe-area-inset-top))}}
+@media(max-height:500px){footer{flex-direction:row;justify-content:flex-end}.hint{display:none}}
+</style>
+<iframe title="互动锦鲤池" src="Pond.html" allow="autoplay"></iframe>
+<header>
+<a class="logo" aria-label="Murk · GitHub" href="https://github.com/luyining0311/murk-pond" target="_blank" rel="noopener"><svg viewBox="0 0 36 36"><ellipse cx="18" cy="23" rx="16" ry="6" opacity=".65"/><ellipse cx="18" cy="22" rx="9" ry="3.5"/><path d="M18 5V22"/><circle cx="18" cy="15" r="4.6" fill="#f89454"/><path d="M14 15h8"/></svg>murk</a>
+<a class="glass download" href="https://github.com/luyining0311/murk-pond/releases/latest/download/MurkDesktop-Win11-x64.zip"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 壁纸</a>
+</header>
+<footer>
+<div class="hint">轻点投喂　·　拖动拨水　·　双击跃水</div>
+<nav class="glass" aria-label="鱼池互动">
+<button data-act="night" aria-pressed="false" title="月色" aria-label="月色"><svg viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11A8.6 8.6 0 0 1 10 3Z"/></svg><span class="label">月色</span></button>
+<button data-act="rain" aria-pressed="false" title="细雨" aria-label="细雨"><svg viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 1-8 6 6 0 0 1 11.5 1.5A3.4 3.4 0 1 1 19 14M9 13l-2 5m7-5-3 8m7-5-1 3"/></svg><span class="label">细雨</span></button>
+<button data-act="turtle" title="邀请小龟上岸" aria-label="邀请小龟上岸"><svg viewBox="0 0 24 24"><ellipse cx="10" cy="12" rx="7.5" ry="6"/><path d="M17 10q5-2 5 2t-5 2M6 7Q4 3 9 4l1 2m3 1q5-5 5 1l-2 1M6 17q-2 4 3 3l1-2m3-1q5 5 5-1l-2-1M7 12l2-3 4 1v4l-4 1z"/></svg><span class="label">小龟</span></button>
+<button data-act="sound" aria-pressed="false" title="环境音" aria-label="环境音"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg><span class="label">声音</span></button>
+<button id="quiet" title="沉浸观鱼" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</nav>
+</footer>
+<button id="restore" title="显示界面" aria-label="显示界面" hidden><svg viewBox="0 0 24 24"><path d="M3 7q2-2 6 0t6 0q3-2 6 0M3 12q2-2 6 0t6 0q3-2 6 0M3 17q2-2 6 0t6 0q3-2 6 0"/></svg></button>
+<script>
+const pond=document.querySelector('iframe'),restore=document.getElementById('restore');
+function hideUI(value){
+ document.body.classList.toggle('quiet',value);
+ for(const e of document.querySelectorAll('header,footer'))e.inert=value;
+ restore.hidden=!value;restore.tabIndex=value?0:-1
+}
+hideUI(false);
+document.getElementById('quiet').onclick=()=>hideUI(true);
+restore.onclick=()=>hideUI(false);
+for(const button of document.querySelectorAll('[data-act]')){
+ button.onclick=()=>{
+  if(!pond.contentWindow.desktopMessage)return;
+  pond.contentWindow.desktopMessage(button.dataset.act);
+  if(button.hasAttribute('aria-pressed'))button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true')
+ }
+}
+</script>
+</html>
