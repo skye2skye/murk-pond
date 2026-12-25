@@ -23,5 +23,5 @@
 此版本适用于 Windows 11 x64，需要 WebView2。若 Windows 资源管理器重启后画面消失，请重新运行 MurkDesktop.exe。
 本地生成的程序未签名。微软组件的许可及声明见 LICENSE.txt 和 NOTICE.txt。
 
-桌面壁纸预览 https://luyining0311.github.io/murk-pond/
-原版互动网页 https://luyining0311.github.io/murk-pond/web/
+桌面壁纸预览 https://skye2skye.github.io/murk-pond/
+原版互动网页 https://skye2skye.github.io/murk-pond/web/
