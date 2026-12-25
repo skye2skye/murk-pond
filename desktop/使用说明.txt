@@ -1,0 +1,27 @@
+﻿Murk · 互动桌面鱼池
+
+打开 MurkDesktop.exe，鱼池会显示在主屏桌面图标后面。
+它不会更换系统保存的静态壁纸，也不改动桌面图标、屏保或锁屏设置。
+请保留同目录的三个 DLL。Pond.html 是独立预览页面，直接打开它不会更换壁纸。
+
+在桌面空白处单击投喂，双击让锦鲤跃水，移动鼠标拨出涟漪。
+点一下右下方的花苞，睡莲会慢慢开放。小乌龟也会自己游来爬上荷叶。
+左键拖动时，Windows 仍会画出桌面框选区域。右键照常打开 Windows 菜单。
+
+在任务栏通知区寻找青绿色圆底的小鱼图标，可能收在向上箭头里。
+右键点击小鱼可切换月色、细雨，召唤小龟，放出气泡，或暂停动画。
+打开「环境音」可选择轻雨、水下、夜曲或关闭。默认静音，暂停动画后仍能继续听。
+更新时请先退出旧版，再运行新版。
+如果找不到图标，再次运行 MurkDesktop.exe 也能打开这个菜单。
+选择“退出，恢复原壁纸”即可关闭。若必应壁纸已自动更新，会看到更新后的图片。
+当主屏被前台窗口完全覆盖时，鱼池会暂停动画以减少资源占用。
+
+重启后重新打开 MurkDesktop.exe 即可。程序没有自动设置登录启动。
+如需登录时自动开启，可按 Win + R，输入 shell:startup 并回车，再将 MurkDesktop.exe 的快捷方式放入打开的文件夹。要取消自动启动，从这个启动文件夹移除快捷方式即可。
+微软说明 https://support.microsoft.com/zh-cn/windows/experience/startup-boot/configure-startup-applications-in-windows
+
+此版本适用于 Windows 11 x64，需要 WebView2。若 Windows 资源管理器重启后画面消失，请重新运行 MurkDesktop.exe。
+本地生成的程序未签名。微软组件的许可及声明见 LICENSE.txt 和 NOTICE.txt。
+
+桌面壁纸预览 https://luyining0311.github.io/murk-pond/
+原版互动网页 https://luyining0311.github.io/murk-pond/web/

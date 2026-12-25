@@ -983,13 +983,12 @@ function draw(ms){
  waves();drawWater();driftPetals();plants();drawTurtle(ctx,true);
  if(aboveWater){aboveWater();aboveWater=null}
  particles();details();
- updateAudio();
  requestAnimationFrame(draw)
 }
 requestAnimationFrame(draw);
 
 
-let splashNoise,audio,master,filter,track=0,playing=false,nextSound=0,barTime=0,backdrop=false;
+let splashNoise,audio,master,filter,voices,track=0,playing=false,soundTimer,suspendTimer;
 
 function initAudio(){
  audio=new AudioContext();master=audio.createGain();master.gain.value=0;master.connect(audio.destination);
@@ -1008,21 +1007,39 @@ function chime(freq,end,duration,strength,delay=0){
  let a=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();
  o.frequency.setValueAtTime(freq,a);o.frequency.exponentialRampToValueAtTime(end,a+duration);
  g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(strength,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+duration);
- o.connect(g);g.connect(master);o.start(a);o.stop(a+duration+.03)
+ o.connect(g);g.connect(voices);o.start(a);o.stop(a+duration+.03)
 }
-function tune(){
-
- if(!audio)return;
+function setTrack(index){
+ if(!Number.isInteger(index)||index < -1||index>2)return;
+ if(index<0&&!playing)return;
+ if(!audio)initAudio();
+ clearTimeout(soundTimer);
+ clearTimeout(suspendTimer);
+ playing=index>=0;
  let now=audio.currentTime;
+ if(voices){
+   const old=voices;
+   old.gain.setTargetAtTime(0,now,.035);
+   setTimeout(()=>old.disconnect(),300);
+   voices=null
+ }
+ if(!playing){
+   master.gain.setTargetAtTime(0,now,.05);
+   suspendTimer=setTimeout(()=>audio.suspend(),400);
+   return
+ }
+ audio.resume();
+ track=index;
+ voices=audio.createGain();voices.connect(master);
  filter.frequency.setTargetAtTime([6800,370,1200][track],now,.12);
  filter.Q.value=.25;
- master.gain.setTargetAtTime(playing?[.26,.35,.17][track]:0,now,.07);
- nextSound=0
+ master.gain.setTargetAtTime([.26,.35,.17][track],now,.07);
+ updateAudio()
 }
 function updateAudio(){
-
- if(!playing||nextSound>t)return;
- nextSound=t+range(.7,1.9);
+ // Keep the radio playing when the desktop is covered and drawing is paused.
+ if(!playing)return;
+ soundTimer=setTimeout(updateAudio,range(700,1900));
  if(track===0){
    for(let i=0;i<19;i++){let f=range(450,1550);chime(f,f*.71,.075,range(.015,.075),Math.random()*1.2)}
  }else if(track===1){
@@ -1114,11 +1131,10 @@ function desktopMessage(message){
  if(action==='turtle')turtleVisit();
  if(action==='jar')jar();
  if(action==='pop')pop();
- if(action==='sound'||action==='next'){
-   if(!audio)initAudio();
-   if(action==='next'){track=(track+1)%3;playing=true}else playing=!playing;
-   audio.resume();tune()
- }
+ if(action==='track')setTrack(Number(u));
+ if(action==='mute')setTrack(-1);
+ if(action==='sound')setTrack(playing?-1:track);
+ if(action==='next')setTrack((track+1)%3);
  if(paused)return;
  if(action==='down')water.onpointerdown(e);
  if(action==='move')water.onpointermove(e);

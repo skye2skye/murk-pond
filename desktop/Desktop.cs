@@ -12,7 +12,7 @@ using Microsoft.Win32;
 using Accessibility;
 [assembly: AssemblyTitle("Murk · 互动桌面")]
 [assembly: AssemblyProduct("Murk Desktop")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 static class Shell {
     public static readonly IntPtr Z=IntPtr.Zero;
@@ -115,6 +115,7 @@ sealed class Desktop : Form {
     readonly Timer input=new Timer{Interval=15};
     readonly Timer check=new Timer{Interval=750};
     readonly ContextMenuStrip menu=new ContextMenuStrip();
+    readonly ToolStripMenuItem radio=new ToolStripMenuItem("环境音  ·  关闭"){Enabled=false};
     NotifyIcon tray;
     Icon icon;
     Rectangle screen;
@@ -177,6 +178,22 @@ sealed class Desktop : Form {
         button.Click+=delegate{Send(action);};
         menu.Items.Add(button);
     }
+    void AddRadio(){
+        string[] names={"关闭","轻雨","水下","夜曲"};
+        string[] captions={"","  ·  Light rain","  ·  Underwater","  ·  Night song"};
+        for(int i=0;i<names.Length;i++){
+            int selected=i;
+            var item=new ToolStripMenuItem(names[i]+captions[i]){Checked=i==0};
+            item.Click+=delegate{
+                if(!ready||stopped)return;
+                Send(selected==0?"mute":"track "+(selected-1).ToString(CultureInfo.InvariantCulture));
+                foreach(ToolStripMenuItem choice in radio.DropDownItems)choice.Checked=choice==item;
+                radio.Text="环境音  ·  "+names[selected];
+            };
+            radio.DropDownItems.Add(item);
+        }
+        menu.Items.Add(radio);
+    }
     void Tray(){
         using(var bmp=new Bitmap(48,48)){
             using(var g=Graphics.FromImage(bmp)){
@@ -196,7 +213,7 @@ sealed class Desktop : Form {
         Choice("月色与流萤","night",true);Choice("细雨","rain",true);
         Choice("请小龟出场","turtle",false);Choice("放出气泡","jar",false);Choice("戳破气泡","pop",false);
         menu.Items.Add(new ToolStripSeparator());
-        Choice("环境音","sound",true);
+        AddRadio();
         var pause=new ToolStripMenuItem("暂停动画"){CheckOnClick=true};
         pause.Click+=delegate{manual=pause.Checked;SetSleep();};
         menu.Items.Add(pause);
@@ -242,7 +259,7 @@ sealed class Desktop : Form {
             core.NavigationStarting+=(s,v)=>v.Cancel=true;
             Shell.Place(Handle,screen);
             SystemEvents.DisplaySettingsChanged+=DisplayChanged;
-            ready=true;input.Start();ticks=0;
+            ready=true;radio.Enabled=true;input.Start();ticks=0;
             info+="\r\nWindow="+Handle+", parent="+Shell.GetParent(Handle)+", above="+Shell.GetWindow(Handle,3)+", below="+Shell.GetWindow(Handle,2);
             Status(info+"\r\nAttached");
         }catch(Exception ex){Fail(ex);}
